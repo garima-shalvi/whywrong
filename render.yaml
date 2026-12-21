@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: whywrong
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: AI_DAILY_LIMIT
+        value: "200"

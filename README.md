@@ -55,7 +55,6 @@ python scripts/check_ai.py
 5. **Predict.** The rule's answer to a new question is sealed before the student's answer goes in.
 6. **Admit doubt.** One wrong answer is never enough to name a rule. If nothing fits, it says so.
 
-AI-written code is never passed to `exec` or `eval`. `whywrong/interpreter.py` runs a small subset of Python with no imports, files or network, no methods except `append` on a list, and with limits on steps, number size and list length.
 
 ## Results on simulated students
 
@@ -110,6 +109,3 @@ pytest
 
 WhyWrong's focus is the classroom loop: propose a rule, test it, ask the deciding question, predict the next answer.
 
-## Credits
-
-Fonts: Kalam and Anek Latin (SIL Open Font License, in `static/fonts`). Code: MIT. Built with help from an AI coding assistant (Claude).

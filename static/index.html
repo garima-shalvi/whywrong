@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhyWrong: find the rule behind a wrong answer</title>
+<meta name="description" content="WhyWrong finds the rule behind a student's wrong maths answers, tests it, and predicts the next mistake.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231f4a3d'/><path d='M8 9l16 14M24 9L8 23' stroke='%23ffe07a' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-mode="class" data-step="groups">
+<div class="layout">
+  <main class="page">
+    <header>
+      <h1>WhyWrong</h1>
+      <p class="lede">See why your students get sums wrong, not just which ones. WhyWrong finds the rule behind the mistakes and groups the class by what to teach next.</p>
+      <div class="switches">
+        <div class="topics" role="group" aria-label="Who to look at" id="modes">
+          <button type="button" data-mode="class">Whole class</button>
+          <button type="button" data-mode="one">One student</button>
+        </div>
+        <div class="topics" role="group" aria-label="Topic" id="topics"></div>
+      </div>
+      <div class="steps for-class" role="group" aria-label="Steps">
+        <button type="button" id="step-enter">1. Enter answers</button>
+        <button type="button" id="step-groups">2. See the groups</button>
+      </div>
+    </header>
+
+    <div class="for-class entering">
+      <section aria-labelledby="quiz-title">
+        <div class="row">
+          <h2 id="quiz-title">Give the class these sums</h2>
+          <button type="button" class="plain" id="print-quiz">Print the quiz</button>
+        </div>
+        <ol class="quiz" id="quiz"></ol>
+        <p class="hint">Chosen to catch every wrong rule we know and tell them apart.</p>
+      </section>
+      <section aria-labelledby="class-title">
+        <h2 id="class-title">Enter their answers</h2>
+        <div id="class-edit">
+          <p class="hint">Type each answer and press Enter to move on. Leave a box empty if the student skipped it. You can also paste cells from a spreadsheet.</p>
+          <div class="table-wrap tall" id="class-grid"></div>
+          <div class="row start actions">
+            <button type="button" class="ink" id="grid-go">Group my class</button>
+            <button type="button" class="plain" id="grid-more">Add 5 students</button>
+            <button type="button" class="plain" id="class-sample">See the made-up class</button>
+          </div>
+          <details class="paste" id="class-paste">
+            <summary>Use my own sums or a CSV file</summary>
+            <label for="class-text">Put the sums in the first row and one student in each row after that. Use numbers or initials, not full names.</label>
+            <textarea id="class-text" rows="7" spellcheck="false"></textarea>
+            <div class="row start">
+              <button type="button" class="ink" id="class-go">Group this class</button>
+              <label class="file">Or choose a CSV file <input type="file" id="class-file" accept=".csv,.tsv,.txt"></label>
+            </div>
+          </details>
+        </div>
+        <p class="error" id="class-error" role="alert"></p>
+      </section>
+    </div>
+
+    <div class="for-one">
+    <section aria-labelledby="samples-title" class="made-up">
+      <h2 id="samples-title">Try a made-up student</h2>
+      <div class="samples" id="samples"></div>
+    </section>
+
+    <section aria-labelledby="work-title">
+      <div class="row">
+        <h2 id="work-title">The student’s work</h2>
+        <button type="button" class="plain" id="clear">Start a blank page</button>
+      </div>
+      <div class="sums" id="sums"></div>
+      <form class="entry" id="entry" autocomplete="off" novalidate>
+        <div class="fields" id="fields"></div>
+        <button type="submit" class="ink">Add answer</button>
+      </form>
+      <p class="error" id="error" role="alert"></p>
+      <details class="paste">
+        <summary>Paste several answers</summary>
+        <label for="bulk" id="bulk-label"></label>
+        <textarea id="bulk" rows="4"></textarea>
+        <button type="button" class="ink" id="bulk-add">Add these answers</button>
+      </details>
+    </section>
+    </div>
+    <p class="privacy">Nothing you enter is saved. Leave out real names. A teacher should always make the final call.</p>
+  </main>
+
+  <aside class="board" aria-label="What WhyWrong found">
+    <div id="board" aria-live="polite"></div>
+  </aside>
+</div>
+<div id="worksheet" aria-hidden="true"></div>
+<script src="/static/class.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

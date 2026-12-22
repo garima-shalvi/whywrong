@@ -101,7 +101,7 @@ summary{cursor:pointer;padding:8px 0;min-height:44px}
 /* The sealed prediction: a folded slip that opens when the answer comes in */
 .slip{perspective:700px;display:inline-block;margin-top:16px}
 .slip .inside{position:relative;min-width:200px;min-height:76px;background:#fff;color:var(--ink);display:grid;place-items:center;font:700 36px/1 Kalam,cursive;padding:10px 20px 4px}
-.slip .flap{position:absolute;inset:0;background:var(--yellow);color:#22301f;display:grid;place-items:center;font:600 17px/1.3 "Anek Latin",sans-serif;transform-origin:top;backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,.7,.2,1);text-align:center;padding:8px}
+.slip .flap{position:absolute;inset:0;background:var(--board);border:2px dashed var(--chalk-soft);color:var(--chalk);cursor:default;display:grid;place-items:center;font:600 17px/1.3 "Anek Latin",sans-serif;transform-origin:top;backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,.7,.2,1);text-align:center;padding:8px}
 .slip.open .flap{transform:rotateX(-180deg)}
 .next+h2{margin-top:32px}
 .verdict{font-size:21px;font-weight:650}

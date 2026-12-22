@@ -48,7 +48,7 @@ t = top[i]
 if i > 0:
     t = t - 1
 out = out + [(t - bot[i]) % 10]""")),
-    R("zero-minus-n-is-n", "Thinks 0 − n is n",
+    R("zero-minus-n-is-n", "Copies the bottom digit when the top is 0",
       "When the top digit is 0, the student just copies the bottom digit. Everything else is done correctly.",
       "Act it out: “You have 0 sweets. Can you give me 6?” Then practise sums with a 0 in the top number.",
       _columns("owe = 0", """
@@ -62,7 +62,7 @@ else:
         t = t + 10
         owe = 1
     out = out + [t - bot[i]]""")),
-    R("zero-minus-n-is-0", "Thinks 0 − n is 0",
+    R("zero-minus-n-is-0", "Writes 0 when the top digit is 0",
       "When the top digit is 0, the student writes 0. Everything else is done correctly.",
       "Check by adding back: does the answer plus the bottom number make the top number? Then regroup a 0 with blocks.",
       _columns("owe = 0", """
